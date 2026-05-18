@@ -14,6 +14,12 @@ const PORT = process.env.PORT || 3000;
 // Хранилище данных (JSON-файлы — для простого деплоя без БД)
 // ============================================================
 const DATA_DIR = path.join(__dirname, 'data');
+const UPLOADS_DIR = path.join(__dirname, 'public/uploads');
+
+// Создаём папки автоматически, если их нет (важно для деплоя на Render и др.)
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
 const SERVICES_FILE = path.join(DATA_DIR, 'services.json');
 const WORKS_FILE = path.join(DATA_DIR, 'works.json');
 const MASTERS_FILE = path.join(DATA_DIR, 'masters.json');
